@@ -146,10 +146,10 @@ async function computeStatus(cam) {
   if (cam.image) {
     const ok = await testImage(cam.image);
     return ok
-      ? { cls: "unknown", label: "Image disponible", detail: "Heure de mise à jour non communiquée par le site" }
+      ? { cls: "unknown", label: "Image disponible", detail: cam.heureSurImage ? "Date et heure inscrites sur l'image" : "Heure de mise à jour non communiquée par le site" }
       : { cls: "offline", label: "Hors ligne", detail: "Image indisponible" };
   }
-  if (cam.video) return { cls: "unknown", label: "Vidéo récente", detail: "Courte vidéo des dernières images, mise à jour par le site" };
+  if (cam.video) return { cls: "unknown", label: "Vidéo récente", detail: cam.heureSurImage ? "Date et heure inscrites sur la vidéo" : "Courte vidéo des dernières images, mise à jour par le site" };
   if (cam.youtube || cam.player) return { cls: "unknown", label: "Flux vidéo", detail: "Lecteur vidéo du site, à lancer avec « Voir le direct »" };
   return { cls: "unknown", label: "Inconnu", detail: "" };
 }

@@ -8,6 +8,7 @@
 //   player  : URL d'un lecteur vidéo intégrable (optionnel)
 //   site    : page d'origine
 //   youtube : identifiant de vidéo YouTube en direct (optionnel)
+//   heureSurImage : true si la date et l'heure sont incrustées dans l'image
 //   orientation : direction de la vue (N, NE, E, SE, S, SO, O, NO), seulement si la source l'indique
 
 const VE = "https://s1.vision-environnement.com/live/modules/timelapse/";
@@ -66,19 +67,19 @@ window.WEBCAMS_TOURISME = [
     site: "https://www.vision-environnement.com/webcam/france/auvergne-rhone-alpes/3720-clermont-ferrand/" },
   // Puy de Dôme – Panoramique des Dômes : courtes vidéos des dernières images, mises à jour par le site
   { nom: "Puy de Dôme – Vers l'est et Clermont-Ferrand (depuis le sommet)", lieu: "Puy de Dôme", lat: 45.7730, lon: 2.9650,
-    video: PDD(4), orientation: "E", site: PDD_SITE },
+    video: PDD(4), orientation: "E", cors: true, site: PDD_SITE },
   { nom: "Puy de Dôme – Vers le sud, Laschamps et la chaîne des Puys (depuis le sommet)", lieu: "Puy de Dôme", lat: 45.7720, lon: 2.9640,
-    video: PDD(2), orientation: "S", site: PDD_SITE },
+    video: PDD(2), orientation: "S", cors: true, site: PDD_SITE },
   { nom: "Puy de Dôme – Parvis du sommet", lieu: "Puy de Dôme", lat: 45.7725, lon: 2.9635,
-    video: PDD(3), site: PDD_SITE },
+    video: PDD(3), cors: true, site: PDD_SITE },
   { nom: "Puy de Dôme – Face est du volcan, vue d'en bas", lieu: "Orcines", lat: 45.7716, lon: 2.9890,
-    video: PDD(1), orientation: "O", site: PDD_SITE },
+    video: PDD(1), orientation: "O", cors: true, site: PDD_SITE },
   // Observatoire de physique du globe de Clermont (OPGC)
   { nom: "Puy de Dôme – Vers Clermont-Ferrand, toit de l'observatoire (OPGC)", lieu: "Puy de Dôme", lat: 45.7722, lon: 2.9655,
-    image: "https://wwwobs.univ-bpclermont.fr/opgc/webcampdd.jpg", orientation: "E",
+    image: "https://wwwobs.univ-bpclermont.fr/opgc/webcampdd.jpg", corsGet: true, heureSurImage: true, orientation: "E",
     site: "https://wwwobs.univ-bpclermont.fr/opgc/webcam.php" },
   { nom: "Le puy de Dôme vu des Cézeaux, vers l'ouest (OPGC)", lieu: "Aubière", lat: 45.7597, lon: 3.1105,
-    image: "https://wwwobs.univ-bpclermont.fr/opgc/webcamcez.jpg", orientation: "O",
+    image: "https://wwwobs.univ-bpclermont.fr/opgc/webcamcez.jpg", corsGet: true, heureSurImage: true, orientation: "O",
     site: "https://wwwobs.univ-bpclermont.fr/opgc/webcam.php" },
   { nom: "Miremont – Lac", lieu: "Miremont", lat: 45.9262, lon: 2.7680,
     image: VE + "capture/miremont.jpg", player: VEP + "player.php?id=miremont",
