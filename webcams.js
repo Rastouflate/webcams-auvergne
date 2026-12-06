@@ -16,7 +16,8 @@ const TRINUM = "https://www.trinum.com/ibox/ftpcam/";
 const WINDY = (id) => `https://imgproxy.windy.com/_/full/plain/current/${id}/original.jpg?v=2`;
 const CD63 = "https://departement63.fr/webcams/";
 const WEBVIA = (t) => `https://ncs1.webvia.fr/ncs_cd63/getSharedVideo.do?token=${t}&file=thumbnail`;
-const PDD = (q) => `https://webcam.panoramiquedesdomes.fr/nph-zms?mode=${q}`;
+const PDD = (n) => `https://www.panoramiquedesdomes.fr/wp-content/uploads/cameras/camera_${n}/video_Webcam_${n}.mp4`;
+const PDD_SITE = "https://www.panoramiquedesdomes.fr/meteo-webcam/";
 const CD63_SITE ="https://www.puy-de-dome.fr/routes-deplacements/webcam.html";
 
 window.WEBCAMS_TOURISME = [
@@ -63,17 +64,20 @@ window.WEBCAMS_TOURISME = [
   { nom: "Clermont-Ferrand – Panorama", lieu: "Clermont-Ferrand", lat: 45.7765, lon: 3.0850,
     image: VE + "capture/clermont-ferrand.jpg", player: VEP + "player.php?id=clermont-ferrand",
     site: "https://www.vision-environnement.com/webcam/france/auvergne-rhone-alpes/3720-clermont-ferrand/" },
-  // Sommet du puy de Dôme – Panoramique des Dômes (aperçu fixe + flux vidéo en direct)
-  ...[2, 3, 4, 5].map((m, i) => ({
-    nom: `Sommet du puy de Dôme – Vue ${i + 1} (direct vidéo)`, lieu: "Puy de Dôme",
-    lat: 45.7727 + [0.0004, 0, -0.0004, 0][i], lon: 2.9640 + [0, 0.0005, 0, -0.0005][i],
-    image: PDD(`single&monitor=${m}`), player: PDD(`jpeg&monitor=${m}`),
-    site: "https://www.panoramiquedesdomes.fr/meteo-webcam/" })),
-  // Observatoire de physique du globe de Clermont (OPGC), image toutes les 10 min
-  { nom: "Puy de Dôme – Vue depuis le sommet (OPGC)", lieu: "Puy de Dôme", lat: 45.7721, lon: 2.9652,
-    image: "https://wwwobs.univ-bpclermont.fr/opgc/webcampdd.jpg",
+  // Puy de Dôme – Panoramique des Dômes : courtes vidéos des dernières images, mises à jour par le site
+  { nom: "Puy de Dôme – Vers l'est et Clermont-Ferrand (depuis le sommet)", lieu: "Puy de Dôme", lat: 45.7730, lon: 2.9650,
+    video: PDD(4), orientation: "E", site: PDD_SITE },
+  { nom: "Puy de Dôme – Vers le sud, Laschamps et la chaîne des Puys (depuis le sommet)", lieu: "Puy de Dôme", lat: 45.7720, lon: 2.9640,
+    video: PDD(2), orientation: "S", site: PDD_SITE },
+  { nom: "Puy de Dôme – Parvis du sommet", lieu: "Puy de Dôme", lat: 45.7725, lon: 2.9635,
+    video: PDD(3), site: PDD_SITE },
+  { nom: "Puy de Dôme – Face est du volcan, vue d'en bas", lieu: "Orcines", lat: 45.7716, lon: 2.9890,
+    video: PDD(1), orientation: "O", site: PDD_SITE },
+  // Observatoire de physique du globe de Clermont (OPGC)
+  { nom: "Puy de Dôme – Vers Clermont-Ferrand, toit de l'observatoire (OPGC)", lieu: "Puy de Dôme", lat: 45.7722, lon: 2.9655,
+    image: "https://wwwobs.univ-bpclermont.fr/opgc/webcampdd.jpg", orientation: "E",
     site: "https://wwwobs.univ-bpclermont.fr/opgc/webcam.php" },
-  { nom: "Le puy de Dôme vu des Cézeaux (OPGC)", lieu: "Aubière", lat: 45.7597, lon: 3.1105,
+  { nom: "Le puy de Dôme vu des Cézeaux, vers l'ouest (OPGC)", lieu: "Aubière", lat: 45.7597, lon: 3.1105,
     image: "https://wwwobs.univ-bpclermont.fr/opgc/webcamcez.jpg", orientation: "O",
     site: "https://wwwobs.univ-bpclermont.fr/opgc/webcam.php" },
   { nom: "Miremont – Lac", lieu: "Miremont", lat: 45.9262, lon: 2.7680,

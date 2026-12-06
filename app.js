@@ -149,6 +149,7 @@ async function computeStatus(cam) {
       ? { cls: "unknown", label: "Image disponible", detail: "Heure de mise à jour non communiquée par le site" }
       : { cls: "offline", label: "Hors ligne", detail: "Image indisponible" };
   }
+  if (cam.video) return { cls: "unknown", label: "Vidéo récente", detail: "Courte vidéo des dernières images, mise à jour par le site" };
   if (cam.youtube || cam.player) return { cls: "unknown", label: "Flux vidéo", detail: "Lecteur vidéo du site, à lancer avec « Voir le direct »" };
   return { cls: "unknown", label: "Inconnu", detail: "" };
 }
