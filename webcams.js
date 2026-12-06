@@ -16,7 +16,8 @@ const TRINUM = "https://www.trinum.com/ibox/ftpcam/";
 const WINDY = (id) => `https://imgproxy.windy.com/_/full/plain/current/${id}/original.jpg?v=2`;
 const CD63 = "https://departement63.fr/webcams/";
 const WEBVIA = (t) => `https://ncs1.webvia.fr/ncs_cd63/getSharedVideo.do?token=${t}&file=thumbnail`;
-const CD63_SITE = "https://www.puy-de-dome.fr/routes-deplacements/webcam.html";
+const PDD = (q) => `https://webcam.panoramiquedesdomes.fr/nph-zms?mode=${q}`;
+const CD63_SITE ="https://www.puy-de-dome.fr/routes-deplacements/webcam.html";
 
 window.WEBCAMS_TOURISME = [
   // --- Aurillac ---
@@ -62,6 +63,19 @@ window.WEBCAMS_TOURISME = [
   { nom: "Clermont-Ferrand – Panorama", lieu: "Clermont-Ferrand", lat: 45.7765, lon: 3.0850,
     image: VE + "capture/clermont-ferrand.jpg", player: VEP + "player.php?id=clermont-ferrand",
     site: "https://www.vision-environnement.com/webcam/france/auvergne-rhone-alpes/3720-clermont-ferrand/" },
+  // Sommet du puy de Dôme – Panoramique des Dômes (aperçu fixe + flux vidéo en direct)
+  ...[2, 3, 4, 5].map((m, i) => ({
+    nom: `Sommet du puy de Dôme – Vue ${i + 1} (direct vidéo)`, lieu: "Puy de Dôme",
+    lat: 45.7727 + [0.0004, 0, -0.0004, 0][i], lon: 2.9640 + [0, 0.0005, 0, -0.0005][i],
+    image: PDD(`single&monitor=${m}`), player: PDD(`jpeg&monitor=${m}`),
+    site: "https://www.panoramiquedesdomes.fr/meteo-webcam/" })),
+  // Observatoire de physique du globe de Clermont (OPGC), image toutes les 10 min
+  { nom: "Puy de Dôme – Vue depuis le sommet (OPGC)", lieu: "Puy de Dôme", lat: 45.7721, lon: 2.9652,
+    image: "https://wwwobs.univ-bpclermont.fr/opgc/webcampdd.jpg",
+    site: "https://wwwobs.univ-bpclermont.fr/opgc/webcam.php" },
+  { nom: "Le puy de Dôme vu des Cézeaux (OPGC)", lieu: "Aubière", lat: 45.7597, lon: 3.1105,
+    image: "https://wwwobs.univ-bpclermont.fr/opgc/webcamcez.jpg", orientation: "O",
+    site: "https://wwwobs.univ-bpclermont.fr/opgc/webcam.php" },
   { nom: "Miremont – Lac", lieu: "Miremont", lat: 45.9262, lon: 2.7680,
     image: VE + "capture/miremont.jpg", player: VEP + "player.php?id=miremont",
     site: "https://www.vision-environnement.com/webcam/france/auvergne-rhone-alpes/3326-miremont/" },
